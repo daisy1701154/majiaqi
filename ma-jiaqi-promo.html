@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>马嘉祺 | 时代少年团队长 · 歌手 · 演员</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050508;
+            --surface: #0f0f12;
+            --accent: #ff6b35;
+            --accent-2: #f7c94b;
+            --text: #ffffff;
+            --text-muted: #9ca3af;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* 导航 */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 1.25rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to bottom, rgba(5,5,8,0.95), transparent);
+            transition: background 0.3s;
+        }
+
+        nav.scrolled {
+            background: rgba(5,5,8,0.98);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero 主视觉区 */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse 100% 80% at 50% 20%, rgba(255,107,53,0.15), transparent 50%),
+                radial-gradient(ellipse 80% 60% at 80% 80%, rgba(247,201,75,0.08), transparent 40%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(255,107,53,0.4);
+            box-shadow: 0 0 60px rgba(255,107,53,0.2);
+            margin-bottom: 2rem;
+            animation: fadeIn 1s ease-out 0.1s both;
+        }
+
+        .hero-photo-placeholder {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255,107,53,0.2), rgba(247,201,75,0.1));
+            border: 4px solid rgba(255,107,53,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--accent);
+            margin-bottom: 2rem;
+            animation: fadeIn 1s ease-out 0.1s both;
+        }
+
+        .hero-tag {
+            font-size: 0.85rem;
+            letter-spacing: 0.4em;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .hero-name {
+            font-size: clamp(3rem, 10vw, 7rem);
+            font-weight: 900;
+            letter-spacing: 0.15em;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #fff 0%, var(--accent-2) 50%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .hero-sub {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-top: 1rem;
+            font-weight: 300;
+            letter-spacing: 0.3em;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .hero-cta {
+            margin-top: 3rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            letter-spacing: 0.1em;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #ff8c5a);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(255,107,53,0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 亮点数据 */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            padding: 4rem 3rem;
+            background: var(--surface);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-num {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--accent);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* 关于区块 */
+        .about {
+            padding: 6rem 3rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 0.9rem;
+            letter-spacing: 0.4em;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .about h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            letter-spacing: 0.05em;
+        }
+
+        .about p {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        /* 作品展示 */
+        .works {
+            padding: 6rem 3rem;
+            background: var(--surface);
+        }
+
+        .works-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .works-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .work-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.4s;
+        }
+
+        .work-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .work-card .year {
+            font-size: 0.8rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .work-card .title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .work-card .desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* 口号区 */
+        .slogan {
+            padding: 6rem 3rem;
+            text-align: center;
+        }
+
+        .slogan-text {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-weight: 300;
+            line-height: 1.8;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .slogan-text strong {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* 页脚 CTA */
+        footer {
+            padding: 4rem 3rem;
+            background: var(--bg);
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .footer-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-sub {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: scale(1.1);
+        }
+
+        .copyright {
+            margin-top: 3rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            opacity: 0.7;
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 1rem 1.5rem; }
+            .nav-links { display: none; }
+            .hero-photo, .hero-photo-placeholder {
+                width: 160px;
+                height: 160px;
+                margin-bottom: 1.5rem;
+            }
+            .stats { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; padding: 3rem 1.5rem; }
+            .stat-num { font-size: 2rem; }
+            .about, .works, .slogan { padding-left: 1.5rem; padding-right: 1.5rem; }
+            .hero-name { letter-spacing: 0.08em; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="nav">
+        <div class="logo">马嘉祺</div>
+        <div class="nav-links">
+            <a href="#about">关于</a>
+            <a href="#works">作品</a>
+            <a href="#contact">关注</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <img src="ma-jiaqi.jpg" alt="马嘉祺" class="hero-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="hero-photo-placeholder" style="display:none;">马</div>
+            <p class="hero-tag">时代少年团 · TNT</p>
+            <h1 class="hero-name">马嘉祺</h1>
+            <p class="hero-sub">歌手 · 演员 · 队长</p>
+            <div class="hero-cta">
+                <a href="#about" class="btn btn-primary">了解更多</a>
+                <a href="#works" class="btn btn-outline">代表作品</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stat-item">
+            <div class="stat-num">TNT</div>
+            <div class="stat-label">时代少年团队长</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">2002</div>
+            <div class="stat-label">出生于河南郑州</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">射手座</div>
+            <div class="stat-label">12月12日</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">多栖</div>
+            <div class="stat-label">音乐 · 影视 · 综艺</div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <p class="section-title">ABOUT</p>
+        <h2>清澈嗓音 · 舞台王者</h2>
+        <p>马嘉祺，中国内地男歌手、演员，男子演唱组合时代少年团（TNT）队长。自幼展现出对音乐与表演的浓厚兴趣与天赋。</p>
+        <p>他拥有清澈独特的嗓音，舞台表现力出众，既能驾驭深情慢歌，也能演绎动感舞曲。作为团队核心，以沉稳的性格和出色的领导力，带领团队不断突破。</p>
+        <p>曾参与《演员请就位》《快乐大本营》等节目，个人单曲《什么是快乐星球》引发全网热潮，是新生代偶像中的实力派代表。</p>
+    </section>
+
+    <section class="works" id="works">
+        <div class="works-inner">
+            <div class="works-header">
+                <p class="section-title">WORKS</p>
+                <h2>代表作品</h2>
+            </div>
+            <div class="works-grid">
+                <div class="work-card">
+                    <div class="year">2021</div>
+                    <div class="title">什么是快乐星球</div>
+                    <div class="desc">个人单曲，全网爆红，引发全民翻唱热潮</div>
+                </div>
+                <div class="work-card">
+                    <div class="year">2021</div>
+                    <div class="title">朱雀</div>
+                    <div class="desc">时代少年团专辑主打曲，展现国风魅力</div>
+                </div>
+                <div class="work-card">
+                    <div class="year">2020</div>
+                    <div class="title">演员请就位</div>
+                    <div class="desc">综艺节目，展现出色演技与可塑性</div>
+                </div>
+                <div class="work-card">
+                    <div class="year">2020</div>
+                    <div class="title">爆米花</div>
+                    <div class="desc">团体单曲，温暖治愈系作品</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="slogan">
+        <p class="slogan-text">用<strong>音乐</strong>与<strong>表演</strong>传递热爱<br>马嘉祺 · 一直在路上</p>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-title">关注马嘉祺</div>
+        <p class="footer-sub">更多动态，敬请期待</p>
+        <div class="social-links">
+            <a href="#" title="微博">微</a>
+            <a href="#" title="抖音">抖</a>
+            <a href="#" title="B站">B</a>
+        </div>
+        <p class="copyright">马嘉祺 · 时代少年团</p>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+        });
+    </script>
+</body>
+</html>
